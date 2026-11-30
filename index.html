@@ -96,19 +96,103 @@ footer button:disabled{opacity:.2;background:transparent}
 .topics-list dd{font-size:13px;line-height:1.45;color:#61575d;margin:5px 0 0}
 @media(max-width:900px){.cover-topics .split{grid-template-columns:1fr}.cover-topics h1{font-size:50px}.topics-list{gap:0 18px}.cover-topics .lead{font-size:17px}}
 @media(max-width:480px){.topics-list{grid-template-columns:1fr}}
-</style><style>.topics-slide .topics-list{grid-template-columns:repeat(3,1fr);gap:0 35px}.topics-slide .topics-list>div{padding:15px 0}.topics-slide .topics-list dt{font-size:18px}.topics-slide .topics-list dd{font-size:15px}@media(max-width:800px){.topics-slide .topics-list{grid-template-columns:1fr 1fr;gap:0 20px}}@media(max-width:480px){.topics-slide .topics-list{grid-template-columns:1fr}}</style></head>
+</style><style>.topics-slide .topics-list{grid-template-columns:repeat(3,1fr);gap:0 35px}.topics-slide .topics-list>div{padding:15px 0}.topics-slide .topics-list dt{font-size:18px}.topics-slide .topics-list dd{font-size:15px}@media(max-width:800px){.topics-slide .topics-list{grid-template-columns:1fr 1fr;gap:0 20px}}@media(max-width:480px){.topics-slide .topics-list{grid-template-columns:1fr}}</style>
+<style id="shortcut-flow-style">
+.shortcut-slide h2{margin-bottom:16px}
+.shortcut-tools{display:flex;align-items:center;gap:24px;margin-bottom:22px;flex-wrap:wrap}
+.shortcut-tools label{font-size:14px;display:flex;align-items:center;gap:7px}
+.shortcut-tools input{accent-color:#76263c;width:16px;height:16px}
+.shortcut-tools>span{color:#78666e;font-size:12px}
+.shortcut-diagram{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:40px 48px;isolation:isolate}
+.shortcut-paths{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.shortcut-paths path{fill:none;stroke:#dac5cd;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:6 7}
+.shortcut-paths path.traversed{stroke:#76263c;stroke-width:3;animation:travel .6s linear infinite}
+.shortcut-node{background:#fff;border:1px solid #dcd2d6;border-radius:8px;padding:17px 19px;transition:transform .25s,border-color .25s,background .25s;min-height:148px}
+.shortcut-node .step-kind{font-size:11px;color:#80646e}
+.shortcut-node h3{font-size:20px;margin:7px 0}
+.shortcut-node p{font-size:13px;line-height:1.45;color:#5a5256;margin-bottom:9px}
+.shortcut-node small{font:11px Consolas,monospace;color:#76263c}
+.shortcut-node.current{background:#faf1f4;border:2px solid #76263c;padding:16px 18px;transform:translateY(-3px);box-shadow:0 6px 18px #76263c12}
+.shortcut-node.done{border-color:#a67887}
+.shortcut-node.blocked{background:#f4eeee;border-color:#8c4c4c}
+.shortcut-result{margin-top:22px;padding-top:16px;border-top:1px solid #dfd5d9}
+.shortcut-result>span{font-size:14px;font-weight:700;color:#76263c}
+.shortcut-result p{font-size:14px;color:#5a5256;margin:6px 0 14px;min-height:20px}
+.shortcut-volume{display:flex;gap:15px;align-items:center;max-width:550px;font-size:12px}
+.shortcut-volume>div{flex:1;height:7px;background:#e8dce1;border-radius:5px;overflow:hidden}
+.shortcut-volume i{display:block;width:80%;height:100%;background:#76263c;transition:width .45s}
+.shortcut-volume strong{min-width:35px}
+@keyframes travel{to{stroke-dashoffset:-26}}
+@media(max-width:800px){.shortcut-diagram{grid-template-columns:1fr;gap:14px}.shortcut-node{min-height:auto}.shortcut-paths{display:none}.shortcut-node[data-flow="3"]{grid-row:4}.shortcut-node[data-flow="4"]{grid-row:5}.shortcut-node[data-flow="5"]{grid-row:6}.shortcut-tools{gap:14px}.shortcut-volume{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.shortcut-node{transition:none}.shortcut-paths path.traversed{animation:none}}
+</style>
+<style id="shortcut-flow-refined">
+.shortcut-slide h2{font-size:clamp(30px,3.3vw,50px)}
+.shortcut-tools{padding:12px 0 17px;border-bottom:1px solid #e5dce0;margin-bottom:18px;gap:22px}
+.shortcut-keys{display:flex;align-items:center;gap:7px;margin-left:auto}
+.shortcut-keys kbd{display:inline-block;font:12px Consolas,monospace;padding:5px 9px;border:1px solid #d8cdd2;border-bottom-width:3px;border-radius:5px;color:#452731;background:#fbf9fa}
+.shortcut-keys b{font-weight:400;color:#9f8a93}
+.shortcut-diagram{gap:35px 48px}
+.shortcut-node{min-height:144px;box-shadow:0 3px 10px #39162104}
+.shortcut-node .step-kind{font-size:10px;letter-spacing:.04em;color:#856b75}
+.shortcut-node h3{font-size:19px}
+.shortcut-node.current{background:#fff7fa;box-shadow:0 8px 22px #76263c17}
+.shortcut-node.done{background:#fcfafb;border-color:#c4a5b0}
+.shortcut-node.done .step-kind{color:#76263c}
+.shortcut-paths .flow-edge{stroke-dasharray:none;stroke:#d2bac3;stroke-width:2}
+.shortcut-paths .flow-edge.traversed{stroke:#76263c;stroke-dasharray:6 5;animation:travel .65s linear infinite}
+.shortcut-paths marker path{stroke:none;animation:none}
+.flow-rejection{display:none;position:absolute;left:50%;top:calc(50% - 12px);transform:translate(-50%,-50%);padding:7px 14px;border:1px solid #bd8f9d;background:#fbf0f3;color:#76263c;font-size:12px;border-radius:5px;z-index:2}
+.flow-rejection.visible{display:block;animation:arrive .25s}
+.shortcut-result{position:relative;background:#f9f6f7;border:1px solid #e5dbe0;border-radius:7px;padding:15px 19px;margin-top:20px}
+.flow-state{float:right;font-size:11px;color:#76263c;background:#eee2e7;border-radius:4px;padding:4px 8px}
+.shortcut-result p{margin:7px 0 13px;padding-right:12px}
+.shortcut-volume{max-width:650px;gap:15px;margin-top:8px}
+.shortcut-volume>span{width:110px}
+.shortcut-volume>strong{width:48px;text-align:right}
+.effect-output i{background:#b48596;width:0}
+@media(max-width:800px){.shortcut-keys{margin-left:0}.flow-rejection{position:static;transform:none;grid-row:3;text-align:center}.shortcut-node[data-flow="2"]{grid-row:4}.shortcut-node[data-flow="3"]{grid-row:5}.shortcut-node[data-flow="4"]{grid-row:6}.shortcut-node[data-flow="5"]{grid-row:7}.flow-state{float:none;display:inline-block;margin-left:12px}.shortcut-node{min-height:auto}}
+</style></head>
 <body>
 <header><strong>UNSA <span class="brand-divider">/</span> OmniStream Deck</strong></header>
 <main aria-label="Presentación de diez diapositivas">
-<section class="slide active" data-title="OmniStream Deck"><div class="split"><div><p class="kicker">Universidad Nacional de San Agustín de Arequipa</p><h1>OmniStream<br>Deck</h1><p class="lead">Efectos de sonido, control de volumen por aplicación y eventos de TikTok LIVE.</p><span class="tag">C++17</span><span class="tag">Qt 6</span><span class="tag">Windows</span></div><div class="hero-visual"><p class="hero-title">OmniStream Deck en ejecución</p><div class="wave" aria-hidden="true"></div><img src="docs/presentation/biblioteca.png" alt="Biblioteca de sonidos de OmniStream Deck"></div></div></section>
-<section class="slide topics-slide" data-title="Temas aplicados"><p class="kicker">Tecnología de Objetos</p><h2>Temas aplicados.</h2><dl class="topics-list"><div><dt>C++ y Qt</dt><dd>Interfaz y controles.</dd></div><div><dt>CMake y Git</dt><dd>Compilación y versiones.</dd></div><div><dt>POO y encapsulación</dt><dd>Audio, atajos y TikTok.</dd></div><div><dt>Herencia y polimorfismo</dt><dd>Canales de audio.</dd></div><div><dt>Punteros inteligentes</dt><dd>Gestión de componentes.</dd></div><div><dt>Lambdas</dt><dd>Botones y atajos.</dd></div><div><dt>Templates y colecciones</dt><dd>Cola de sonidos.</dd></div><div><dt>Hilos y mutex</dt><dd>Procesamiento de la cola.</dd></div><div><dt>Persistencia</dt><dd>Biblioteca y ajustes.</dd></div><div><dt>Excepciones</dt><dd>Cierre del trabajador.</dd></div><div><dt>Observer</dt><dd>Eventos de reproducción.</dd></div><div><dt>Testing</dt><dd>Pruebas de audio y cola.</dd></div><div><dt>MVC</dt><dd>Interfaz y lógica.</dd></div></dl></section>
+<section class="slide active" data-title="OmniStream Deck"><div class="split"><div><p class="kicker">Universidad Nacional de San Agustín de Arequipa</p><h1>OmniStream<br>Deck</h1><p class="lead">Efectos de sonido, atajos globales y control de volumen por aplicación.</p><span class="tag">C++17</span><span class="tag">Qt 6</span><span class="tag">Windows</span></div><div class="hero-visual"><p class="hero-title">OmniStream Deck en ejecución</p><div class="wave" aria-hidden="true"></div><img src="docs/presentation/biblioteca.png" alt="Biblioteca de sonidos de OmniStream Deck"></div></div></section>
+<section class="slide" data-title="Introducción y público">
+<p class="kicker">Introducción</p>
+<h2>Control del sonido<br>para quienes crean en vivo.</h2>
+<p class="lead">OmniStream Deck permite lanzar efectos con atajos y reducir el volumen de otras aplicaciones durante su reproducción. Reúne esos controles en una biblioteca de sonidos.</p>
+<div class="feature-grid">
+<div class="feature"><h3>Streamers</h3><p class="lead">Reaccionar con sonidos sin salir del juego o de la transmisión.</p></div>
+<div class="feature"><h3>Creadores de contenido</h3><p class="lead">Usar efectos breves en grabaciones, demostraciones y presentaciones.</p></div>
+<div class="feature"><h3>Conductores y presentadores</h3><p class="lead">Lanzar cortinas y efectos mientras mantienen el control de la música.</p></div>
+</div>
+<p class="callout">Su objetivo es dar prioridad al efecto en el momento adecuado y recuperar después el volumen anterior.</p>
+</section>
+<section class="slide topics-slide" data-title="Temas aplicados"><p class="kicker">Tecnología de Objetos</p><h2>Temas aplicados.</h2><dl class="topics-list"><div><dt>C++ y Qt</dt><dd>Interfaz y controles.</dd></div><div><dt>CMake y Git</dt><dd>Compilación y versiones.</dd></div><div><dt>POO y encapsulación</dt><dd>Audio y atajos.</dd></div><div><dt>Herencia y polimorfismo</dt><dd>Canales de audio.</dd></div><div><dt>Punteros inteligentes</dt><dd>Gestión de componentes.</dd></div><div><dt>Lambdas</dt><dd>Botones y atajos.</dd></div><div><dt>Templates y colecciones</dt><dd>Cola de sonidos.</dd></div><div><dt>Hilos y mutex</dt><dd>Procesamiento de la cola.</dd></div><div><dt>Persistencia</dt><dd>Biblioteca y ajustes.</dd></div><div><dt>Excepciones</dt><dd>Cierre del trabajador.</dd></div><div><dt>Observer</dt><dd>Eventos de reproducción.</dd></div><div><dt>Testing</dt><dd>Pruebas de audio y cola.</dd></div><div><dt>MVC</dt><dd>Interfaz y lógica.</dd></div></dl></section>
 <section class="slide" data-title="Biblioteca de sonidos">
 <div class="split wide"><div><p class="kicker">La interfaz en uso</p><h2>Una tarjeta.<br>Un sonido.</h2><p class="lead">Cada efecto conserva su archivo, nombre, categoría, color, volumen y atajo.</p><div class="list"><div><h3>Dos formas de dispararlo</h3><p>Clic en la tarjeta o combinación de teclas global.</p></div><div><h3>Control de los atajos</h3><p>El botón inferior alterna entre Activar atajos y Pausar atajos.</p></div><div><h3>Datos persistentes</h3><p>SQLite guarda la biblioteca. Los archivos de audio se mantienen en su ubicación.</p></div></div></div><figure style="margin:0"><img class="shot" src="docs/presentation/biblioteca.png" alt="Biblioteca real con tarjetas de audio y mezclador"><figcaption class="caption">Captura de la aplicación ejecutándose en Windows. Haz clic para ampliar.</figcaption></figure></div>
 </section>
-<section class="slide" data-title="Arquitectura y recorrido">
-<p class="kicker">Del gesto al altavoz</p><h2>Una solicitud atraviesa<br>cuatro componentes.</h2>
-<div class="flow"><div class="node"><h3>Interfaz</h3><p>MainWindow recibe el clic o el atajo y crea AudioRequest.</p><i class="packet"></i></div><div class="node"><h3>Cola</h3><p>ThreadSafeQueue protege el intercambio entre productor y consumidor.</p><i class="packet"></i></div><div class="node"><h3>Mezclador</h3><p>AudioMixer procesa la solicitud en un hilo trabajador.</p><i class="packet"></i></div><div class="node"><h3>Reproductor</h3><p>PriorityChannel reproduce el archivo mediante Qt Multimedia.</p></div></div>
-<div class="thread-grid"><div class="thread-box"><h3>Hilo de la interfaz</h3><p>Atiende controles, eventos de Qt y llamadas encoladas al reproductor.</p></div><div class="thread-box"><h3>Hilo trabajador</h3><p>Espera solicitudes y despacha la reproducción con Qt::QueuedConnection.</p></div></div><p class="caption">Organización modular con separación parcial de vista y controlador. MainWindow concentra construcción de interfaz, coordinación y acceso a datos.</p>
+<section class="slide shortcut-slide" data-title="Del atajo al sonido">
+<p class="kicker">Recorrido de un efecto</p><h2>Un atajo. Todo el recorrido.</h2>
+<div class="shortcut-tools"><button class="action" id="runShortcut">Simular atajo</button><label><input type="checkbox" id="shortcutsEnabled" checked> Atajos activos</label><span class="shortcut-keys"><kbd>Ctrl</kbd><b>+</b><kbd>Shift</kbd><b>+</b><kbd>1</kbd></span></div>
+<div class="shortcut-diagram"><span class="flow-rejection" id="flowRejection">No se envía la solicitud</span>
+<svg class="shortcut-paths" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
+<defs><marker id="flowArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#9a5e70"/></marker></defs>
+<path class="flow-edge" id="edge0" d="M285 80 H365" marker-end="url(#flowArrow)"/>
+<path class="flow-edge" id="edge1" d="M625 80 H705" marker-end="url(#flowArrow)"/>
+<path class="flow-edge" id="edge2" d="M835 135 V205" marker-end="url(#flowArrow)"/>
+<path class="flow-edge" id="edge3" d="M705 260 H625" marker-end="url(#flowArrow)"/>
+<path class="flow-edge" id="edge4" d="M365 260 H285" marker-end="url(#flowArrow)"/>
+<circle id="flowParticle" r="5" fill="#76263c" opacity="0"/>
+</svg>
+<div class="shortcut-node" data-flow="0"><span class="step-kind">01 / Teclado</span><h3>Pulsas el atajo</h3><p>Windows reconoce la combinación registrada.</p><small>HotkeyManager</small></div>
+<div class="shortcut-node" data-flow="1"><span class="step-kind">02 / Registro</span><h3>¿Atajo habilitado?</h3><p>Activo permite continuar. Pausado detiene el recorrido.</p><small>Registro del atajo</small></div>
+<div class="shortcut-node" data-flow="2"><span class="step-kind">03 / Cola</span><h3>Preparar el pedido</h3><p>Se envían el archivo, el canal y el volumen del efecto.</p><small>AudioRequest</small></div>
+<div class="shortcut-node" data-flow="5"><span class="step-kind">06 / Restauración</span><h3>Vuelve el volumen</h3><p>Al terminar el efecto, las aplicaciones recuperan su volumen anterior.</p><small>playbackFinished</small></div>
+<div class="shortcut-node" data-flow="4"><span class="step-kind">05 / Audio</span><h3>Suena el efecto</h3><p>Qt reproduce el archivo y se atenúan las otras aplicaciones.</p><small>PriorityChannel + ducking</small></div>
+<div class="shortcut-node" data-flow="3"><span class="step-kind">04 / Trabajador</span><h3>Procesar la solicitud</h3><p>El mezclador toma el pedido y encola la reproducción en Qt.</p><small>AudioMixer</small></div>
+</div>
+<div class="shortcut-result"><span id="flowStep">Listo para simular</span><span class="flow-state" id="flowBadge">En espera</span><p id="flowExplanation" aria-live="polite">La animación muestra el recorrido de una solicitud de sonido.</p><div class="shortcut-volume"><span>Otra aplicación</span><div><i id="flowVolume"></i></div><strong id="flowVolumeText">80 %</strong></div><div class="shortcut-volume effect-output"><span>Efecto de sonido</span><div><i id="shortcutEffectMeter"></i></div><strong id="shortcutEffectText">Listo</strong></div></div>
 </section>
 <section class="slide" data-title="Código de reproducción">
 <p class="kicker">Implementación / método de reproducción</p><h2>Así comienza un efecto.</h2>
@@ -139,15 +223,7 @@ footer button:disabled{opacity:.2;background:transparent}
 <span class="syntax-keyword">const</span> <span class="syntax-keyword">float</span> target = original * percent / <span class="syntax-number">100.0f</span>;</code></pre></figure><p class="caption">ApplicationDucking.cpp · líneas 134–136. Cálculo del volumen que conserva cada aplicación.</p></div>
 <div class="meter-demo"><h3>Prueba la lógica del mezclador</h3><p class="caption">Demostración visual. Una aplicación parte de un volumen del 80 %.</p><div class="meter-row"><span>Aplicación</span><div class="track"><div class="fill" id="appVolume"></div></div><strong id="volumeText">80 %</strong></div><div class="meter-row"><span>Efecto</span><div class="track"><div class="fill effect-track" id="effectVolume"></div></div><span id="effectText">Listo</span></div><div class="demo-controls"><label>Conservar<output id="retainValue">25 %</output><input id="retain" type="range" min="0" max="100" value="25" aria-label="Porcentaje de volumen que se conserva"></label><button class="action" id="trigger">Lanzar efecto</button></div><p class="status" id="demoStatus" aria-live="polite">80 % × 25 % = 20 % durante el efecto.</p></div></div>
 </section>
-<section class="slide" data-title="TikTok LIVE y voz">
-<div class="split wide"><div><p class="kicker">Eventos y comunicación entre procesos</p><h2>De un comentario<br>a una voz.</h2><p class="lead">TikTokLive recibe eventos en Python. QProcess entrega cada línea JSON a la aplicación.</p><div class="mini-code">TikTok LIVE
-    ↓
-stream_bridge.py
-    ↓ JSON por stdout
-TikTokBridge → MainWindow
-    ↓ si la lectura está activa
-TtsManager → edge-tts → MP3</div><p class="caption">Se pueden activar comentarios, regalos, seguidores y likes. La voz tiene su propia cola y reproductor.</p></div><figure style="margin:0"><img class="shot" src="docs/presentation/tiktok.png" alt="Captura real de la pantalla de TikTok LIVE desconectada con contadores y controles de lectura"><figcaption class="caption">Captura real del panel. La validación con una transmisión activa sigue pendiente.</figcaption></figure></div>
-</section>
+
 <section class="slide" data-title="Persistencia y cierre">
 <p class="kicker">Guardar preferencias y liberar recursos</p><h2>Guardar ajustes y cerrar la sesión.</h2>
 <figure class="source-block"><figcaption><span class="editor-controls" aria-hidden="true"><i></i><i></i><i></i></span><span class="editor-file">src/gui/MainWindow.cpp · líneas 106–112</span></figcaption><pre><code><span class="syntax-keyword">void</span> MainWindow::<span class="syntax-function">saveDbSetting</span>(<span class="syntax-keyword">const</span> <span class="syntax-type">QString</span>&amp; key, <span class="syntax-keyword">const</span> <span class="syntax-type">QString</span>&amp; value) {
@@ -157,7 +233,7 @@ TtsManager → edge-tts → MP3</div><p class="caption">Se pueden activar coment
     q.<span class="syntax-function">addBindValue</span>(key); q.<span class="syntax-function">addBindValue</span>(value);
     q.<span class="syntax-function">exec</span>();
 }</code></pre></figure>
-<div class="feature-grid"><div><h3>SQLite</h3><p class="lead">Guarda tarjetas y opciones de lectura con consultas parametrizadas.</p></div><div><h3>QSettings</h3><p class="lead">Conserva porcentajes y el estado de los atajos.</p></div><div><h3>Cierre confirmado</h3><p class="lead">Detiene audio y voz, desconecta TikTok, restaura volúmenes y libera atajos.</p></div></div>
+<div class="feature-grid"><div><h3>SQLite</h3><p class="lead">Guarda tarjetas y opciones de lectura con consultas parametrizadas.</p></div><div><h3>QSettings</h3><p class="lead">Conserva porcentajes y el estado de los atajos.</p></div><div><h3>Cierre confirmado</h3><p class="lead">Detiene los sonidos, restaura volúmenes y libera atajos.</p></div></div>
 <p class="caption">src/gui/MainWindow.cpp · líneas 106–112. Las señales y slots conectan las acciones de la interfaz con la lógica de los componentes.</p>
 </section>
 <section class="slide" data-title="Estado y demostración">
@@ -173,12 +249,85 @@ TtsManager → edge-tts → MP3</div><p class="caption">Se pueden activar coment
 <script>
 const slides=[...document.querySelectorAll('.slide')],previous=document.querySelector('#previous'),next=document.querySelector('#next');let current=0,demoTimer;
 function resetDemo(){clearTimeout(demoTimer);document.querySelector('#appVolume').style.width='80%';document.querySelector('#effectVolume').style.width='0';document.querySelector('#volumeText').textContent='80 %';document.querySelector('#effectText').textContent='Listo';document.querySelector('#trigger').disabled=false}
-function go(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.inert=n!==current});previous.disabled=current===0;next.disabled=current===slides.length-1;history.replaceState(null,'','#slide-'+(current+1));resetDemo()}
-previous.onclick=()=>go(current-1);next.onclick=()=>go(current+1);document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||document.querySelector('#lightbox').open)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}if(e.key==='Home')go(0);if(e.key==='End')go(9)});
+function go(i){current=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,n)=>{s.classList.toggle('active',n===current);s.inert=n!==current});previous.disabled=current===0;next.disabled=current===slides.length-1;history.replaceState(null,'','#slide-'+(current+1));resetDemo();resetShortcutFlow()}
+previous.onclick=()=>go(current-1);next.onclick=()=>go(current+1);document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')||document.querySelector('#lightbox').open)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(current+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(current-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
 document.querySelectorAll('.wave').forEach(w=>{for(let i=0;i<28;i++){const bar=document.createElement('i');bar.style.setProperty('--h',(25+Math.sin(i*.7)**2*115)+'px');bar.style.setProperty('--d',(-i*.09)+'s');w.append(bar)}});
 const retain=document.querySelector('#retain');retain.oninput=()=>{resetDemo();document.querySelector('#retainValue').textContent=retain.value+' %';document.querySelector('#demoStatus').textContent='80 % × '+retain.value+' % = '+(80*retain.value/100).toFixed(1).replace('.0','')+' % durante el efecto.'};
 document.querySelector('#trigger').onclick=()=>{const target=80*Number(retain.value)/100;document.querySelector('#appVolume').style.width=target+'%';document.querySelector('#volumeText').textContent=target.toFixed(1).replace('.0','')+' %';document.querySelector('#effectVolume').style.width='100%';document.querySelector('#effectText').textContent='Activo';document.querySelector('#demoStatus').textContent='El efecto tiene prioridad. El volumen anterior queda guardado.';document.querySelector('#trigger').disabled=true;demoTimer=setTimeout(()=>{resetDemo();document.querySelector('#demoStatus').textContent='Efecto terminado. Volumen restaurado al 80 %.'},2400)};
 const box=document.querySelector('#lightbox');document.querySelectorAll('img').forEach(img=>{img.tabIndex=0;const open=()=>{const full=document.querySelector('#expandedImage');full.src=img.src;full.alt=img.alt;box.showModal()};img.onclick=open;img.onkeydown=e=>{if(e.key==='Enter')open()}});document.querySelector('#closeImage').onclick=()=>box.close();box.addEventListener('click',e=>{if(e.target===box)box.close()});
+
+let shortcutTimers=[];
+const flowNodes=[...document.querySelectorAll('.shortcut-node')];
+const flowMessages=[
+ ['Atajo detectado','Windows reconoce la combinación del efecto.'],
+ ['Comprobando el registro','Los atajos activos permiten que la solicitud llegue a la biblioteca.'],
+ ['Solicitud en cola','Se guarda qué archivo reproducir y con qué volumen.'],
+ ['El hilo procesa el pedido','AudioMixer toma la solicitud y envía playSlot al hilo de Qt.'],
+ ['Efecto en reproducción','La otra aplicación pasa del 80 % al 20 % al conservar el 25 %.'],
+ ['Volumen restaurado','El efecto termina y la otra aplicación vuelve al 80 %.']
+];
+function resetShortcutFlow(){
+ shortcutTimers.forEach(clearTimeout);shortcutTimers=[];
+ flowNodes.forEach(n=>n.classList.remove('current','done','blocked'));
+ document.querySelectorAll('.shortcut-paths .flow-edge').forEach(p=>p.classList.remove('traversed'));
+ document.querySelector('#flowStep').textContent='Listo para simular';
+ document.querySelector('#flowExplanation').textContent='La animación muestra el recorrido de una solicitud de sonido.';
+ document.querySelector('#flowVolume').style.width='80%';
+ document.querySelector('#flowVolumeText').textContent='80 %';
+ document.querySelector('#runShortcut').disabled=false;
+ document.querySelector('#flowRejection').classList.remove('visible');
+ document.querySelector('#flowBadge').textContent='En espera';
+ document.querySelector('#shortcutEffectMeter').style.width='0%';
+ document.querySelector('#shortcutEffectText').textContent='Listo';
+ document.querySelector('#flowParticle').setAttribute('opacity','0');
+}
+function showShortcutStep(step){
+ flowNodes.forEach(n=>{n.classList.toggle('current',Number(n.dataset.flow)===step);n.classList.toggle('done',Number(n.dataset.flow)<step)});
+ document.querySelectorAll('.shortcut-paths .flow-edge').forEach((path,index)=>path.classList.toggle('traversed',index<step));
+ document.querySelector('#flowBadge').textContent='Paso '+(step+1)+' de 6';
+ if(step>0) animateFlowEdge(step-1);
+ document.querySelector('#shortcutEffectMeter').style.width=step===4?'100%':'0%';
+ document.querySelector('#shortcutEffectText').textContent=step===4?'Activo':step===5?'Finalizó':'Listo';
+ document.querySelector('#flowStep').textContent=flowMessages[step][0];
+ document.querySelector('#flowExplanation').textContent=flowMessages[step][1];
+ const volume=step===4?20:80;
+ document.querySelector('#flowVolume').style.width=volume+'%';
+ document.querySelector('#flowVolumeText').textContent=volume+' %';
+ if(step===5)document.querySelector('#runShortcut').disabled=false;
+}
+document.querySelector('#runShortcut').onclick=()=>{
+ resetShortcutFlow();
+ document.querySelector('#runShortcut').disabled=true;
+ showShortcutStep(0);
+ const active=document.querySelector('#shortcutsEnabled').checked;
+ if(!active){
+  shortcutTimers.push(setTimeout(()=>{
+   const gate=flowNodes.find(n=>n.dataset.flow==='1');gate.classList.add('blocked','current');flowNodes[0].classList.remove('current');
+   document.querySelector('#flowRejection').classList.add('visible');
+   document.querySelector('#flowBadge').textContent='Sin reproducción';
+   document.querySelector('#flowStep').textContent='Atajos pausados';
+   document.querySelector('#flowExplanation').textContent='El atajo está desregistrado. La solicitud no llega a la cola y el volumen permanece igual.';
+   document.querySelector('#runShortcut').disabled=false;
+  },900));
+  return;
+ }
+ for(let step=1;step<6;step++)shortcutTimers.push(setTimeout(()=>showShortcutStep(step),step*1050));
+};
+document.querySelector('#shortcutsEnabled').onchange=resetShortcutFlow;
+
+function animateFlowEdge(index){
+ const path=document.querySelector('#edge'+index),particle=document.querySelector('#flowParticle');
+ if(!path)return;
+ const length=path.getTotalLength(),begin=performance.now();
+ particle.setAttribute('opacity','1');
+ function move(now){
+  const progress=Math.min((now-begin)/650,1),point=path.getPointAtLength(length*progress);
+  particle.setAttribute('cx',point.x);particle.setAttribute('cy',point.y);
+  if(progress<1 && slides[current].classList.contains('shortcut-slide'))requestAnimationFrame(move);
+  else particle.setAttribute('opacity','0');
+ }
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(move);
+}
 const initial=Number(location.hash.match(/slide-(\d+)/)?.[1]||1);go(initial-1);
 </script>
 </body></html>
