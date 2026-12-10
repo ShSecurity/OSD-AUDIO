@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+skinparam backgroundColor transparent
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam ArrowColor #78283F
+skinparam ArrowThickness 2
+skinparam classBackgroundColor #FBF7F8
+skinparam classBorderColor #9B6A7A
+skinparam classFontColor #222222
+skinparam classAttributeFontSize 14
+skinparam packageBackgroundColor #FFFFFF
+skinparam packageBorderColor #E0D1D7
+skinparam stereotypeFontColor #78283F
+skinparam sequenceParticipantBackgroundColor #F8F0F3
+skinparam sequenceParticipantBorderColor #9B6A7A
+skinparam sequenceLifeLineBorderColor #D4BDC6
+skinparam sequenceMessageAlign center
+skinparam activityBackgroundColor #F8F0F3
+skinparam activityBorderColor #9B6A7A
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #78283F
+start
+:Reproducir el efecto;
+:Guardar el volumen anterior;
+if (¿Ajuste personalizado?) then (Sí)
+  :Tomar el porcentaje propio;
+else (No)
+  :Tomar el porcentaje global;
+endif
+:Aplicar volumen × porcentaje;
+:Esperar el fin del efecto;
+:Restaurar el volumen anterior;
+stop
+@enduml
